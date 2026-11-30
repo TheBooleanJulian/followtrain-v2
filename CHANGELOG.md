@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- **Shared Supabase project**: data moved to the `followtrain` schema of the shared `thebooleanjulian` project (`migrations/shared_project.sql`). Expired-train cleanup now runs hourly through pg_cron, replacing the cleanup-trains Edge Function and its GitHub Action.
+
 ### Added
 - **ID Collision Handling**: Automatic retry mechanism for train creation that handles duplicate ID scenarios gracefully
 - **Enhanced Database Schema**: Added `locked` and `expires_at` columns to trains table

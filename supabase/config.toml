@@ -5,7 +5,7 @@ slug = "followtrain-v2"
 
 [api]
 port = 54321
-schemas = ["public", "storage", "auth"]
+schemas = ["public", "followtrain", "storage", "auth"]
 extra_search_path = ["public", "extensions"]
 
 [db]
@@ -33,5 +33,3 @@ enable_signup_verification = false
 [analytics]
 enabled = false
 
-[functions."cleanup-trains"]
-verify_jwt = false

@@ -8,7 +8,7 @@
 ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Supabase](https://img.shields.io/badge/-Supabase-3ECF8E?logo=supabase&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/-Tailwind-06B6D4?logo=tailwindcss&logoColor=white)
-![Vercel](https://img.shields.io/badge/-Vercel-000000?logo=vercel&logoColor=white)
+![Cloudflare Workers](https://img.shields.io/badge/-Cloudflare_Workers-F38020?logo=cloudflare&logoColor=white)
 ![License](https://img.shields.io/badge/license-AGPLv3%20%2B%20Commercial-00D4C8.svg)
 
 </div>
@@ -32,7 +32,7 @@ FollowTrain v2 solves the awkward "what's your IG?" shuffle at events. One perso
 - Demo train with infinite expiry for showcasing the app
 - Dark mode with SSR-safe initialisation
 - English and Chinese (zh) language support
-- Supabase Edge Function for automatic cleanup of expired trains
+- Hourly in-database cleanup of expired trains (pg_cron)
 - Mobile-first responsive design, no login or account required
 
 ## Tech Stack
@@ -44,7 +44,7 @@ FollowTrain v2 solves the awkward "what's your IG?" shuffle at events. One perso
 | Routing | react-router-dom v7 |
 | Icons | lucide-react |
 | QR Code | react-qr-code |
-| Hosting | Vercel |
+| Hosting | Cloudflare Workers (static assets) |
 
 ## Screenshots
 
@@ -78,12 +78,9 @@ followtrain-v2/
 |   |-- types/
 |   |   `-- supabase.ts          # Auto-generated Supabase types
 |   `-- ...
-|-- supabase/
-|   `-- functions/
-|       `-- cleanup-trains.ts    # Edge Function: delete expired trains
-|-- migrations/                  # Database migration SQL files
+|-- migrations/
+|   `-- shared_project.sql       # Full schema: tables, RLS, functions, realtime, cleanup cron
 |-- public/                      # Static assets + legal pages
-|-- supabase_security.sql        # RLS policies
 |-- tailwind.config.js
 |-- vercel.json
 `-- package.json
@@ -91,11 +88,23 @@ followtrain-v2/
 
 ## Database Setup
 
-1. Create a Supabase project at [supabase.com](https://supabase.com)
-2. Run the migration SQL from `migrations/` in the Supabase SQL Editor
-3. Enable Realtime on the `participants` table
-4. Deploy the cleanup Edge Function: `npm run supabase:deploy`
-5. Configure scheduled cleanup — see `SUPABASE_SCHEDULING.md`
+FollowTrain's data lives in the `followtrain_v2` schema of the shared
+`thebooleanjulian` Supabase project (one project, one schema per app).
+
+1. Run `migrations/shared_project.sql` in that project's SQL Editor. It creates
+   the tables, RLS policies, RPC functions, Realtime publication entries and
+   the hourly pg_cron cleanup job. It is safe to re-run.
+2. Add `followtrain_v2` to Project Settings → Data API → **Exposed schemas**.
+3. Set `REACT_APP_SUPABASE_URL` / `REACT_APP_SUPABASE_ANON_KEY` (locally in `.env`,
+   and as Workers Builds variables) to the shared project's values.
+
+## Deployment
+
+Cloudflare Workers, static assets only (`wrangler.jsonc`), at
+https://followtrain.thebooleanjulian.dev. Workers Builds runs `npm run build` and
+deploys on every push to `main`. Until it is connected, deploy by hand:
+set `REACT_APP_SUPABASE_URL` / `REACT_APP_SUPABASE_ANON_KEY`, then
+`npm run build && npx wrangler deploy`.
 
 ## Status / Roadmap
 
@@ -105,7 +114,7 @@ followtrain-v2/
 - [x] 11-platform social handle support
 - [x] Dark mode + Chinese localisation
 - [x] Demo train with infinite expiry
-- [x] Supabase Edge Function cleanup
+- [x] Automatic cleanup of expired trains
 - [ ] Additional language support
 
 ## Changelog

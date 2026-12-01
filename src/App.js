@@ -1148,7 +1148,7 @@ const App = () => {
         'postgres_changes',
         {
           event: 'INSERT',
-          schema: 'public',
+          schema: 'followtrain_v2',
           table: 'participants',
           filter: `train_id=eq.${trainId}`
         },
@@ -1160,7 +1160,7 @@ const App = () => {
         'postgres_changes',
         {
           event: 'UPDATE',
-          schema: 'public',
+          schema: 'followtrain_v2',
           table: 'participants',
           filter: `train_id=eq.${trainId}`
         },
@@ -1174,7 +1174,7 @@ const App = () => {
         'postgres_changes',
         {
           event: 'DELETE',
-          schema: 'public',
+          schema: 'followtrain_v2',
           table: 'participants',
           filter: `train_id=eq.${trainId}`
         },
@@ -1193,7 +1193,7 @@ const App = () => {
         'postgres_changes',
         {
           event: 'INSERT',
-          schema: 'public',
+          schema: 'followtrain_v2',
           table: 'activity_log',
           filter: `train_id=eq.${trainId}`
         },
@@ -1222,7 +1222,7 @@ const App = () => {
     //     'postgres_changes',
     //     {
     //       event: 'INSERT',
-    //       schema: 'public',
+    //       schema: 'followtrain_v2',
     //       table: 'analytics',
     //       filter: `train_id=eq.${trainId}`
     //     },
@@ -1798,7 +1798,7 @@ const App = () => {
       };
       
       // Create the train
-      const { data: trainResult, error: trainError } = await supabase
+      const { error: trainError } = await supabase
         .from('trains')
         .insert([trainData])
         .select()

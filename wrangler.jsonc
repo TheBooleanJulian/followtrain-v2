@@ -1,0 +1,17 @@
+{
+  // FollowTrain on Cloudflare Workers (static assets only), replacing Vercel.
+  // `npm run build` (create-react-app) writes build/; Workers Builds runs it via build.command.
+  // Build variables (Workers & Pages → followtrain-v2 → Settings → Builds → Variables):
+  // REACT_APP_SUPABASE_URL and REACT_APP_SUPABASE_ANON_KEY (shared thebooleanjulian project, publishable key).
+  "name": "followtrain-v2",
+  "account_id": "c580c4403524273d1bece674117472dd",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./build",
+    // Client-side routes (/?train=...) all serve index.html, as vercel.json's catch-all did.
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [{ "pattern": "followtrain.thebooleanjulian.dev", "custom_domain": true }]
+}

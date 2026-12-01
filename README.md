@@ -94,7 +94,7 @@ FollowTrain's data lives in the `followtrain` schema of the shared
 1. Run `migrations/shared_project.sql` in that project's SQL Editor. It creates
    the tables, RLS policies, RPC functions, Realtime publication entries and
    the hourly pg_cron cleanup job. It is safe to re-run.
-2. Add `followtrain` to Project Settings → Data API → **Exposed schemas**.
+2. Add `followtrain_v2` to Project Settings → Data API → **Exposed schemas**.
 3. Set `REACT_APP_SUPABASE_URL` / `REACT_APP_SUPABASE_ANON_KEY` (locally in `.env`,
    on Vercel as environment variables) to the shared project's values.
 

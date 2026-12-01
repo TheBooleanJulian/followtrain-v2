@@ -8,7 +8,7 @@
 ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Supabase](https://img.shields.io/badge/-Supabase-3ECF8E?logo=supabase&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/-Tailwind-06B6D4?logo=tailwindcss&logoColor=white)
-![Vercel](https://img.shields.io/badge/-Vercel-000000?logo=vercel&logoColor=white)
+![Cloudflare Workers](https://img.shields.io/badge/-Cloudflare_Workers-F38020?logo=cloudflare&logoColor=white)
 ![License](https://img.shields.io/badge/license-AGPLv3%20%2B%20Commercial-00D4C8.svg)
 
 </div>
@@ -44,7 +44,7 @@ FollowTrain v2 solves the awkward "what's your IG?" shuffle at events. One perso
 | Routing | react-router-dom v7 |
 | Icons | lucide-react |
 | QR Code | react-qr-code |
-| Hosting | Vercel |
+| Hosting | Cloudflare Workers (static assets) |
 
 ## Screenshots
 
@@ -88,7 +88,7 @@ followtrain-v2/
 
 ## Database Setup
 
-FollowTrain's data lives in the `followtrain` schema of the shared
+FollowTrain's data lives in the `followtrain_v2` schema of the shared
 `thebooleanjulian` Supabase project (one project, one schema per app).
 
 1. Run `migrations/shared_project.sql` in that project's SQL Editor. It creates
@@ -96,7 +96,15 @@ FollowTrain's data lives in the `followtrain` schema of the shared
    the hourly pg_cron cleanup job. It is safe to re-run.
 2. Add `followtrain_v2` to Project Settings → Data API → **Exposed schemas**.
 3. Set `REACT_APP_SUPABASE_URL` / `REACT_APP_SUPABASE_ANON_KEY` (locally in `.env`,
-   on Vercel as environment variables) to the shared project's values.
+   and as Workers Builds variables) to the shared project's values.
+
+## Deployment
+
+Cloudflare Workers, static assets only (`wrangler.jsonc`), at
+https://followtrain.thebooleanjulian.dev. Workers Builds runs `npm run build` and
+deploys on every push to `main`. Until it is connected, deploy by hand:
+set `REACT_APP_SUPABASE_URL` / `REACT_APP_SUPABASE_ANON_KEY`, then
+`npm run build && npx wrangler deploy`.
 
 ## Status / Roadmap
 

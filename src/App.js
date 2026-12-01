@@ -1798,7 +1798,7 @@ const App = () => {
       };
       
       // Create the train
-      const { data: trainResult, error: trainError } = await supabase
+      const { error: trainError } = await supabase
         .from('trains')
         .insert([trainData])
         .select()

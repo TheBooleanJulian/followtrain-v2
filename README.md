@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/assets/hero.png" alt="FollowTrain v2: AirDrop for socials — one QR code, everyone follows everyone, no login required" width="100%"></p>
+
 <div align="center">
 
 # FollowTrain v2
@@ -127,12 +129,14 @@ set `REACT_APP_SUPABASE_URL` / `REACT_APP_SUPABASE_ANON_KEY`, then
 - **Feb 2026** — Implemented comprehensive feature set: admin token persistence, smart autocomplete, enhanced export, edit-own-entry, legal pages
 - **Feb 2026** — Security hardening: proper Supabase RLS policies, removed `.env` and `.env.production` from Git tracking
 
+<!-- tbj:license:start · managed by tbj-brand — edits inside are overwritten -->
 ## License
 
 This project is dual licensed.
 
-- Community Edition — [GNU Affero General Public License v3 (AGPLv3)](LICENSE). Free to use, modify, and self-host. If you distribute a modified version or run it as a network service, you must make the corresponding source available.
-- Commercial License — for organisations that want to embed, modify, or distribute this software without AGPLv3's obligations. See [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
+- **Community Edition** — [GNU Affero General Public License v3 (AGPLv3)](LICENSE). Free to use, modify, and self-host. If you distribute a modified version or run it as a network service, you must make the corresponding source available.
+- **Commercial License** — for organisations that want to embed, modify, or distribute this software without AGPLv3's obligations. See [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
+<!-- tbj:license:end -->
 
 ---
 

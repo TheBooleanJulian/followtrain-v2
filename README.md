@@ -7,7 +7,6 @@
 **AirDrop for socials — one QR code, everyone follows everyone, no login required.**
 
 ![React](https://img.shields.io/badge/-React-61DAFB?logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Supabase](https://img.shields.io/badge/-Supabase-3ECF8E?logo=supabase&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/-Tailwind-06B6D4?logo=tailwindcss&logoColor=white)
 ![Cloudflare Workers](https://img.shields.io/badge/-Cloudflare_Workers-F38020?logo=cloudflare&logoColor=white)
@@ -19,38 +18,51 @@
 
 ## What it does
 
-FollowTrain v2 solves the awkward "what's your IG?" shuffle at events. One person creates a "train" and shares the link or QR code — everyone joins, sees each other's profiles across up to 11 social platforms, and can open any handle directly. No app download, no account, no API calls to social networks. Trains auto-delete after 72 hours, keeping things lightweight and private.
+FollowTrain v2 solves the awkward "what's your IG?" shuffle at events. One person creates a "train" and shares the link or QR code. Everyone joins, sees each other's profiles across 13 platforms, and opens any of them with a tap. No app download, no account. Trains delete themselves after 72 hours.
+
+**Live:** https://followtrain.thebooleanjulian.dev · **[Try the demo train](https://followtrain.thebooleanjulian.dev/?train=DEMO)** (sample people, runs entirely in your browser)
 
 ## Features
 
-- Create a train with a unique shareable URL and QR code
-- Join by entering a display name and any combination of social media handles
-- View all participants as profile cards — click any handle to open the profile directly
-- Smart username autocomplete with avatar previews for duplicate display names
-- Edit your own entry after joining
-- Export participant lists with customisable platform selection (11 platforms)
-- Admin controls: lock trains, kick participants, manage settings with persistent admin token
-- Automatic ID collision handling — train creation never fails on duplicate IDs
-- Demo train with infinite expiry for showcasing the app
-- Dark mode with SSR-safe initialisation
-- English and Chinese (zh) language support
-- Hourly in-database cleanup of expired trains (pg_cron)
-- Mobile-first responsive design, no login or account required
+- Create a train and share it by link, QR code or 6-character code
+- Join with a display name and any mix of Instagram, TikTok, X, LinkedIn, YouTube, Twitch, Facebook, WhatsApp, Telegram, Discord, GitHub, WeChat and LINE
+- Paste a username or a whole profile link; either works
+- New people appear on everyone's screen within about 5 seconds
+- Edit or remove your own entry
+- Host controls: lock, rename, kick, remove all guests, end the train, and a host link for a second device
+- Export everyone's handles to the clipboard or a text file, by platform
+- Activity feed, colour themes, dark mode, English and Chinese
+- Installable, mobile-first, and opens offline
 
 ## Tech Stack
 
 | Layer | Choice |
 |---|---|
-| Frontend | React 18 + Tailwind CSS |
-| Database & Auth | Supabase (Postgres + RLS + Edge Functions) |
+| Frontend | React 18 (create-react-app) + Tailwind CSS |
+| Data | Supabase Postgres, reached only through checked database functions |
 | Routing | react-router-dom v7 |
-| Icons | lucide-react |
-| QR Code | react-qr-code |
+| Icons, QR | lucide-react, react-qr-code |
 | Hosting | Cloudflare Workers (static assets) |
 
 ## Screenshots
 
-_Screenshots coming soon._ The app icon (`public/followtrain-icon.png`) exists in the repo, but no UI screenshots have been captured yet.
+| Home | Create a train |
+|---|---|
+| ![Home page](docs/screenshots/01-home.png) | ![Create form](docs/screenshots/02-create.png) |
+
+**The train**
+
+![Train page with four participants](docs/screenshots/03-train.png)
+
+| Share by QR code | Host controls |
+|---|---|
+| ![QR code dialog](docs/screenshots/04-qr.png) | ![Host controls](docs/screenshots/05-host-controls.png) |
+
+| Export | Phone, dark mode | Phone, Chinese |
+|---|---|---|
+| ![Export panel](docs/screenshots/06-export.png) | ![Dark mode on a phone](docs/screenshots/07-mobile-dark.png) | ![Chinese on a phone](docs/screenshots/08-mobile-zh.png) |
+
+All people shown are made up.
 
 ## Quick Start
 
@@ -77,15 +89,20 @@ The app runs on [http://localhost:3000](http://localhost:3000).
 ```
 followtrain-v2/
 |-- src/
-|   |-- types/
-|   |   `-- supabase.ts          # Auto-generated Supabase types
-|   `-- ...
+|   |-- App.js            # Home, create, routing, dark mode and language switches
+|   |-- TrainPage.js      # The train: cards, host controls, export, activity, theme
+|   |-- ui.js             # Shared pieces, including the one profile form
+|   |-- api.js            # All data access, plus the in-browser demo train
+|   |-- platforms.js      # One entry per platform: validation and links
+|   |-- theme.js          # Colour presets
+|   |-- i18n.js           # English and Chinese strings
+|   `-- LegalPage.js
 |-- migrations/
-|   `-- shared_project.sql       # Full schema: tables, RLS, functions, realtime, cleanup cron
-|-- public/                      # Static assets + legal pages
-|-- tailwind.config.js
-|-- vercel.json
-`-- package.json
+|   |-- shared_project.sql  # 1. Tables and the hourly cleanup job
+|   |-- secure_api.sql      # 2. Closes the tables, adds the checked functions
+|   `-- tests/              # Access checks
+|-- public/                 # Icon, service worker, terms and privacy text
+`-- wrangler.jsonc
 ```
 
 ## Database Setup
@@ -93,12 +110,21 @@ followtrain-v2/
 FollowTrain's data lives in the `followtrain_v2` schema of the shared
 `thebooleanjulian` Supabase project (one project, one schema per app).
 
-1. Run `migrations/shared_project.sql` in that project's SQL Editor. It creates
-   the tables, RLS policies, RPC functions, Realtime publication entries and
-   the hourly pg_cron cleanup job. It is safe to re-run.
+1. Run `migrations/shared_project.sql`, then `migrations/secure_api.sql`. Both are safe to
+   re-run, but always finish with `secure_api.sql`: the first file alone reopens the tables.
+   In the shared project they are applied from the `thebooleanjulian-db` repository.
 2. Add `followtrain_v2` to Project Settings → Data API → **Exposed schemas**.
 3. Set `REACT_APP_SUPABASE_URL` / `REACT_APP_SUPABASE_ANON_KEY` (locally in `.env`,
    and as Workers Builds variables) to the shared project's values.
+
+See [SECURITY.md](SECURITY.md) for who can do what.
+
+## Testing
+
+```bash
+CI=true npm test                              # handle parsing, export, translations
+PG_BIN=/path/to/pgsql/bin sh migrations/tests/run.sh   # access checks in a throwaway Postgres
+```
 
 ## Deployment
 
@@ -106,30 +132,22 @@ Cloudflare Workers, static assets only (`wrangler.jsonc`), at
 https://followtrain.thebooleanjulian.dev. Workers Builds runs `npm run build` and
 deploys on every push to `main`. Until it is connected, deploy by hand:
 set `REACT_APP_SUPABASE_URL` / `REACT_APP_SUPABASE_ANON_KEY`, then
-`npm run build && npx wrangler deploy`.
+`npx wrangler deploy` (it runs the build itself). Apply any new migration first.
 
 ## Status / Roadmap
 
-- [x] Core train creation and joining
-- [x] Admin controls (lock, kick, token persistence)
-- [x] QR code sharing
-- [x] 11-platform social handle support
-- [x] Dark mode + Chinese localisation
-- [x] Demo train with infinite expiry
-- [x] Automatic cleanup of expired trains
-- [ ] Additional language support
+- [x] Create, join, edit, leave
+- [x] Host controls and activity feed
+- [x] QR code and link sharing
+- [x] 13 platforms
+- [x] Dark mode, themes, English and Chinese
+- [x] Automatic deletion after 72 hours
+- [ ] Additional languages
 
 ## Changelog
 
-- **Jul 2026** — Fixed `.gitignore` encoding (UTF-16 → UTF-8); removed `node_modules/`, `build/`, and schema SQL files from tracking
-- **Apr 2026** — Added `thebooleanjulian-bot-core` dependency
-- **Feb 2026 (late)** — Added demo train with infinite expiry and Supabase Edge Function for automated cleanup
-- **Feb 2026** — Improved dark mode with SSR-safe initialisation and proper class handling; removed Spanish and French, added Chinese (zh) translations
-- **Feb 2026** — Resolved Vercel build failures (react-scripts permissions, CI mode ESLint, source maps disabled in production)
-- **Feb 2026** — Implemented comprehensive feature set: admin token persistence, smart autocomplete, enhanced export, edit-own-entry, legal pages
-- **Feb 2026** — Security hardening: proper Supabase RLS policies, removed `.env` and `.env.production` from Git tracking
+See [CHANGELOG.md](CHANGELOG.md).
 
-<!-- tbj:license:start · managed by tbj-brand — edits inside are overwritten -->
 ## License
 
 This project is dual licensed.

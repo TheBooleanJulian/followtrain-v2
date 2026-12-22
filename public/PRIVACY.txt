@@ -1,6 +1,6 @@
 🔒 PRIVACY POLICY
 
-Last Updated: February 20, 2026
+Last Updated: December 22, 2026
 
 FollowTrain ("FollowTrain," "we," "our," or "us") is designed for temporary, frictionless social networking. This Privacy Policy explains what information we collect, how it is used, and how it is automatically deleted.
 
@@ -88,9 +88,9 @@ You are solely responsible for the information you choose to disclose.
 
 FollowTrain does not scrape social media platforms.
 
-To generate visual avatars, we may use third-party services (such as ui-avatars.com) that create stylized profile images based solely on the display name you provide.
+To show a profile picture, the browser of anyone viewing a train may load it from unavatar.io, using the username of the main platform you chose. That service receives the username and the viewer's IP address. If no picture is available, initials are drawn locally.
 
-These services do not receive your social login credentials or access your social accounts.
+This service does not receive your social login credentials or access your social accounts.
 
 FollowTrain may also use:
 
@@ -137,7 +137,7 @@ If you believe a child has submitted personal information, please contact us for
 
 Because all trains auto-delete within 72 hours, most data is short-lived.
 
-If you require early deletion prior to automatic purge, you may contact the Train Host.
+If you require early deletion prior to automatic purge, use "Leave" on your own entry, or ask the Train Host to remove you or end the train.
 
 
 9. CHANGES TO THIS POLICY

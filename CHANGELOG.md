@@ -2,6 +2,34 @@
 
 ## [Unreleased]
 
+### Security
+- The browser now reaches data only through checked database functions (`migrations/secure_api.sql`), and tokens are stored as hashes. See SECURITY.md.
+- A host link replaces "reclaim admin access".
+- Quieter console, and the service worker no longer stores train data.
+
+### Fixed
+- The demo train could never be created. It now runs in the browser with no server.
+- Facebook, WhatsApp, Telegram, Discord and GitHub handles were dropped on join and edit, never shown on cards, and WhatsApp and Discord were missing from exports.
+- The main platform's handle was used for the picture but not saved.
+- Kicking or clearing people failed once they had an activity entry; a kicked person stayed on screen.
+- Guests saw the admin panel after reloading. Lock and unlock were logged the wrong way round.
+- Unknown and expired codes showed an empty train. Opening a link did not show the train's name.
+- Names with apostrophes and similar characters were shown as HTML codes.
+- Missing translations showed as raw keys such as `allRightsReserved`.
+- Returning visitors could be stuck on an old version of the app.
+
+### Changed
+- `App.js` (4,279 lines) split into small modules with one shared profile form.
+- Updates now arrive by refreshing every 5 seconds instead of Supabase Realtime.
+- Handles are accepted as usernames or profile links.
+- Pictures fall back to locally drawn initials instead of ui-avatars.com.
+- Click and profile-view logging, and the public debug page, are gone.
+
+### Added
+- Leave a train, end a train, host link, database access tests, unit tests, README screenshots.
+
+## [Shared project move] - 2026-12-02
+
 ### Changed
 - **Hosting**: moved from Vercel to Cloudflare Workers (static assets, `wrangler.jsonc`) at followtrain.thebooleanjulian.dev; `vercel.json` removed.
 - **Shared Supabase project**: data moved to the `followtrain_v2` schema of the shared `thebooleanjulian` project (`migrations/shared_project.sql`). Expired-train cleanup now runs hourly through pg_cron, replacing the cleanup-trains Edge Function and its GitHub Action.

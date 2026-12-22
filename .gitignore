@@ -16,3 +16,5 @@ node_modules
 
 # Local tool state, never commit
 .env.production
+# Google Drive / Windows folder metadata, never commit
+desktop.ini

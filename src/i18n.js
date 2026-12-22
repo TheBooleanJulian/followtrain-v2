@@ -1,302 +1,258 @@
-// Internationalization system for FollowTrain
-// Development mode with extensive debugging
-
+// Every string shown in the app. Keep both languages in step: i18n.test.js checks it.
 const translations = {
   en: {
-    // Core UI
-    appTitle: 'FollowTrain',
-    appDescription: 'Share your social profiles with a group. No login required.',
-    joinTrain: 'Join Train',
+    tagline: 'Share your social profiles with a group.',
+    noLogin: 'No login required',
     createTrain: 'Create Train',
-    trainName: 'Train Name',
-    displayName: 'Display Name',
-    participants: 'Participants',
-    
-    // Social Media Platforms
-    instagram: 'Instagram',
-    tiktok: 'TikTok',
-    twitter: 'X/Twitter',
-    linkedin: 'LinkedIn',
-    youtube: 'YouTube',
-    twitch: 'Twitch',
-    facebook: 'Facebook',
-    whatsapp: 'WhatsApp',
-    telegram: 'Telegram',
-    discord: 'Discord',
-    github: 'GitHub',
-    wechat: 'WeChat',
-    line: 'LINE',
-    
-    // Actions
-    join: 'Join',
-    create: 'Create',
+    tryDemo: 'Try the demo train',
+    or: 'or',
+    enterCode: 'Enter Train ID',
+    joinTrain: 'Join Train',
+    working: 'Working…',
+    loading: 'Loading…',
+    home: 'Back to Home',
     cancel: 'Cancel',
+    close: 'Close',
     save: 'Save',
     edit: 'Edit',
-    delete: 'Delete',
+    leave: 'Leave',
     copy: 'Copy',
-    export: 'Export',
-    lock: 'Lock',
-    unlock: 'Unlock',
-    
-    // Messages
-    loading: 'Loading...',
-    saving: 'Saving...',
-    success: 'Success!',
-    error: 'Error',
-    noParticipants: 'No participants yet',
-    trainNotFound: 'Train not found',
-    invalidTrainId: 'Invalid train ID',
-    
-    // Form Labels
-    enterTrainName: 'Enter a name for your train',
-    enterDisplayName: 'Enter your display name',
-    enterTrainId: 'Enter Train ID',
-    joinTrainButton: 'Join Train',
-    createTrainButton: 'Create Train',
-    or: 'or',
-    noLoginRequired: 'No login required',
-    
-    // Platform Labels
-    instagramLabel: 'Instagram',
-    tiktokLabel: 'TikTok',
-    twitterLabel: 'Twitter/X',
-    youtubeLabel: 'YouTube',
-    twitchLabel: 'Twitch',
-    linkedinLabel: 'LinkedIn',
-    facebookLabel: 'Facebook',
-    whatsappLabel: 'WhatsApp',
-    telegramLabel: 'Telegram',
-    discordLabel: 'Discord',
-    githubLabel: 'GitHub',
-    wechatLabel: 'WeChat',
-    lineLabel: 'LINE',
-    
-    // Username Labels
-    instagramUsername: 'Instagram Username',
-    tiktokUsername: 'TikTok Username',
-    twitterUsername: 'Twitter/X Username',
-    youtubeUsername: 'YouTube Username',
-    twitchUsername: 'Twitch Username',
-    linkedinUsername: 'LinkedIn Username',
-    facebookUsername: 'Facebook Profile URL',
-    whatsappUsername: 'WhatsApp Number',
-    telegramUsername: 'Telegram Username',
-    discordUsername: 'Discord Username',
-    githubUsername: 'GitHub Username',
-    wechatUsername: 'WeChat Username',
-    lineUsername: 'LINE ID'
+    copyLink: 'Copy Link',
+    copied: 'Copied!',
+    lightMode: 'Light',
+    darkMode: 'Dark',
+    language: 'Language',
+    installApp: 'Install App',
+    offline: 'Offline: showing the last update',
+
+    trainName: 'Train name',
+    trainNameHint: 'e.g. Friday Photo Walk',
+    displayName: 'Display name',
+    displayNameHint: 'What people call you',
+    mainPlatform: 'Main platform',
+    choosePlatform: 'Choose a platform',
+    handle: 'Username or link',
+    mainPlatformHint: 'Your profile picture comes from here when the platform has a public one.',
+    moreLinks: 'Add more links (optional)',
+    bio: 'Bio (optional)',
+    bioHint: 'Tell us about yourself',
+    visibleNotice: 'Anyone with the train link can see what you enter. It is deleted after 72 hours.',
+
+    participant: '{{n}} participant',
+    participants: '{{n}} participants',
+    expiresIn: 'deletes itself in {{h}}h',
+    locked: 'Locked',
+    you: 'You',
+    host: 'Host',
+    demoNotice: 'This is a demo with sample people. Everything works, and nothing leaves your browser.',
+    notFoundTitle: 'Train not found',
+    notFoundText: 'Check the code. Trains also delete themselves after 72 hours.',
+    qrCode: 'QR Code',
+    qrTitle: 'Share via QR Code',
+    qrText: 'Scan this QR code to join the train',
+    trainId: 'Train ID',
+
+    exportTitle: 'Export',
+    exportCopy: 'Copy to clipboard',
+    exportDownload: 'Download TXT file',
+    exportPlatforms: 'Platforms to export',
+    selectAll: 'Select all',
+    clearAll: 'Clear all',
+
+    activity: 'Activity',
+    noActivity: 'No activity yet',
+    act_join: '{{name}} joined the train',
+    act_leave: '{{name}} left the train',
+    act_update: '{{name}} updated their profile',
+    act_lock: '{{name}} locked the train',
+    act_unlock: '{{name}} unlocked the train',
+    justNow: 'just now',
+    minutesAgo: '{{n}}m ago',
+    hoursAgo: '{{n}}h ago',
+
+    theme: 'Theme',
+    themePresets: 'Presets',
+    customColors: 'Custom colours',
+    primary: 'Primary',
+    secondary: 'Secondary',
+    accent: 'Accent',
+    text: 'Text',
+    card: 'Card',
+
+    hostPanel: 'Host controls',
+    lockTrain: 'Lock train',
+    unlockTrain: 'Unlock train',
+    lockedStatus: 'Locked: nobody new can join',
+    unlockedStatus: 'Open: anyone with the link can join',
+    clearTrain: 'Remove all guests',
+    endTrain: 'End train now',
+    rename: 'Rename',
+    renameTrain: 'Rename train',
+    hostLink: 'Host link',
+    hostLinkText: 'Open this link on another device to control the train there. Keep it to yourself.',
+    kick: 'Kick',
+    confirmKick: 'Remove {{name}} from the train?',
+    confirmLeave: 'Leave the train and delete your entry?',
+    confirmClear: 'Remove every guest from the train? This cannot be undone.',
+    confirmEnd: 'End the train and delete everything in it now? This cannot be undone.',
+
+    err_INVALID_TRAIN_NAME: 'Enter a train name of up to 50 characters.',
+    err_INVALID_NAME: 'Enter a display name of up to 100 characters.',
+    err_INVALID_BIO: 'Keep the bio to 100 characters.',
+    err_INVALID_HANDLE: 'Check your {{platform}} username or link.',
+    err_HANDLE_REQUIRED: 'Choose a platform and enter your username.',
+    err_TRAIN_NOT_FOUND: 'Train not found. Check the code.',
+    err_TRAIN_LOCKED: 'This train is locked. No new members can join.',
+    err_TRAIN_FULL: 'This train is full.',
+    err_TOO_BUSY: 'Too many trains are being created right now. Try again later.',
+    err_NOT_ALLOWED: 'You no longer have permission to do that.',
+    err_NETWORK: 'Something went wrong. Check your connection and try again.',
+
+    rights: 'All rights reserved.',
+    notAffiliated: 'Not affiliated with Meta, LinkedIn, X or any listed platform.',
+    terms: 'Terms',
+    privacy: 'Privacy',
+    builtBy: 'Built by TheBooleanJulian',
   },
-  
+
   zh: {
-    // Core UI
-    appTitle: 'FollowTrain',
-    appDescription: '与群组分享您的社交档案。无需登录。',
-    joinTrain: '加入列车',
+    tagline: '与群组分享您的社交档案。',
+    noLogin: '无需登录',
     createTrain: '创建列车',
-    trainName: '列车名称',
-    displayName: '显示名称',
-    participants: '参与者',
-    
-    // Social Media Platforms
-    instagram: 'Instagram',
-    tiktok: 'TikTok',
-    twitter: 'X/Twitter',
-    linkedin: 'LinkedIn',
-    youtube: 'YouTube',
-    twitch: 'Twitch',
-    facebook: 'Facebook',
-    whatsapp: 'WhatsApp',
-    telegram: 'Telegram',
-    discord: 'Discord',
-    github: 'GitHub',
-    wechat: '微信',
-    line: 'LINE',
-    
-    // Actions
-    join: '加入',
-    create: '创建',
+    tryDemo: '体验演示列车',
+    or: '或',
+    enterCode: '输入列车 ID',
+    joinTrain: '加入列车',
+    working: '处理中…',
+    loading: '加载中…',
+    home: '返回首页',
     cancel: '取消',
+    close: '关闭',
     save: '保存',
     edit: '编辑',
-    delete: '删除',
+    leave: '离开',
     copy: '复制',
-    export: '导出',
-    lock: '锁定',
-    unlock: '解锁',
-    
-    // Messages
-    loading: '加载中...',
-    saving: '保存中...',
-    success: '成功！',
-    error: '错误',
-    noParticipants: '暂无参与者',
-    trainNotFound: '列车未找到',
-    invalidTrainId: '无效的列车ID',
-    
-    // Form Labels
-    enterTrainName: '输入您的列车名称',
-    enterDisplayName: '输入您的显示名称',
-    enterTrainId: '输入列车ID',
-    joinTrainButton: '加入列车',
-    createTrainButton: '创建列车',
-    or: '或',
-    noLoginRequired: '无需登录',
-    
-    // Platform Labels
-    instagramLabel: 'Instagram',
-    tiktokLabel: 'TikTok',
-    twitterLabel: 'Twitter/X',
-    youtubeLabel: 'YouTube',
-    twitchLabel: 'Twitch',
-    linkedinLabel: 'LinkedIn',
-    facebookLabel: 'Facebook',
-    whatsappLabel: 'WhatsApp',
-    telegramLabel: 'Telegram',
-    discordLabel: 'Discord',
-    githubLabel: 'GitHub',
-    wechatLabel: '微信',
-    lineLabel: 'LINE',
-    
-    // Username Labels
-    instagramUsername: 'Instagram 用户名',
-    tiktokUsername: 'TikTok 用户名',
-    twitterUsername: 'Twitter/X 用户名',
-    youtubeUsername: 'YouTube 用户名',
-    twitchUsername: 'Twitch 用户名',
-    linkedinUsername: 'LinkedIn 用户名',
-    facebookUsername: 'Facebook 个人资料链接',
-    whatsappUsername: 'WhatsApp 号码',
-    telegramUsername: 'Telegram 用户名',
-    discordUsername: 'Discord 用户名',
-    githubUsername: 'GitHub 用户名',
-    wechatUsername: '微信用户名',
-    lineUsername: 'LINE ID'
-  }
+    copyLink: '复制链接',
+    copied: '已复制！',
+    lightMode: '浅色',
+    darkMode: '深色',
+    language: '语言',
+    installApp: '安装应用',
+    offline: '离线：显示上次更新的内容',
+
+    trainName: '列车名称',
+    trainNameHint: '例如：周五摄影漫步',
+    displayName: '显示名称',
+    displayNameHint: '大家怎么称呼您',
+    mainPlatform: '主要平台',
+    choosePlatform: '选择平台',
+    handle: '用户名或链接',
+    mainPlatformHint: '如果该平台有公开头像，将用作您的头像。',
+    moreLinks: '添加更多链接（可选）',
+    bio: '简介（可选）',
+    bioHint: '介绍一下自己',
+    visibleNotice: '任何拥有列车链接的人都能看到您填写的内容。72 小时后自动删除。',
+
+    participant: '{{n}} 位参与者',
+    participants: '{{n}} 位参与者',
+    expiresIn: '{{h}} 小时后自动删除',
+    locked: '已锁定',
+    you: '您',
+    host: '主持人',
+    demoNotice: '这是包含示例人物的演示。所有功能均可使用，数据不会离开您的浏览器。',
+    notFoundTitle: '找不到列车',
+    notFoundText: '请检查 ID。列车会在 72 小时后自动删除。',
+    qrCode: '二维码',
+    qrTitle: '通过二维码分享',
+    qrText: '扫描此二维码加入列车',
+    trainId: '列车 ID',
+
+    exportTitle: '导出',
+    exportCopy: '复制到剪贴板',
+    exportDownload: '下载 TXT 文件',
+    exportPlatforms: '要导出的平台',
+    selectAll: '全选',
+    clearAll: '清除',
+
+    activity: '动态',
+    noActivity: '暂无动态',
+    act_join: '{{name}} 加入了列车',
+    act_leave: '{{name}} 离开了列车',
+    act_update: '{{name}} 更新了资料',
+    act_lock: '{{name}} 锁定了列车',
+    act_unlock: '{{name}} 解锁了列车',
+    justNow: '刚刚',
+    minutesAgo: '{{n}} 分钟前',
+    hoursAgo: '{{n}} 小时前',
+
+    theme: '主题',
+    themePresets: '预设',
+    customColors: '自定义颜色',
+    primary: '主色',
+    secondary: '辅色',
+    accent: '强调色',
+    text: '文字',
+    card: '卡片',
+
+    hostPanel: '主持人控制',
+    lockTrain: '锁定列车',
+    unlockTrain: '解锁列车',
+    lockedStatus: '已锁定：无法再加入',
+    unlockedStatus: '开放：拥有链接的人均可加入',
+    clearTrain: '移除所有访客',
+    endTrain: '立即结束列车',
+    rename: '重命名',
+    renameTrain: '重命名列车',
+    hostLink: '主持人链接',
+    hostLinkText: '在其他设备上打开此链接即可控制列车。请勿分享给他人。',
+    kick: '移除',
+    confirmKick: '将 {{name}} 移出列车？',
+    confirmLeave: '离开列车并删除您的资料？',
+    confirmClear: '移除列车中的所有访客？此操作无法撤销。',
+    confirmEnd: '立即结束列车并删除所有内容？此操作无法撤销。',
+
+    err_INVALID_TRAIN_NAME: '请输入列车名称（最多 50 个字符）。',
+    err_INVALID_NAME: '请输入显示名称（最多 100 个字符）。',
+    err_INVALID_BIO: '简介最多 100 个字符。',
+    err_INVALID_HANDLE: '请检查您的 {{platform}} 用户名或链接。',
+    err_HANDLE_REQUIRED: '请选择平台并输入用户名。',
+    err_TRAIN_NOT_FOUND: '找不到列车，请检查 ID。',
+    err_TRAIN_LOCKED: '此列车已锁定，无法加入。',
+    err_TRAIN_FULL: '此列车已满。',
+    err_TOO_BUSY: '当前创建的列车过多，请稍后再试。',
+    err_NOT_ALLOWED: '您已没有权限执行此操作。',
+    err_NETWORK: '出现问题。请检查网络连接后重试。',
+
+    rights: '版权所有。',
+    notAffiliated: '与 Meta、LinkedIn、X 或所列任何平台均无关联。',
+    terms: '条款',
+    privacy: '隐私',
+    builtBy: 'Built by TheBooleanJulian',
+  },
 };
 
-// Language detection and management
-class I18nManager {
-  constructor() {
-    this.currentLanguage = this.detectLanguage();
-    this.debugMode = false;
-    this.debugLogs = [];
-  }
-  
-  // Detect user's preferred language
-  detectLanguage() {
-    // Check URL parameter first
-    const urlParams = new URLSearchParams(window.location.search);
-    const langParam = urlParams.get('lang');
-    if (langParam && translations[langParam]) {
-      console.log('[I18N] Language set from URL parameter:', langParam);
-      return langParam;
-    }
-    
-    // Check localStorage
-    const savedLang = localStorage.getItem('followtrain_language');
-    if (savedLang && translations[savedLang]) {
-      console.log('[I18N] Language set from localStorage:', savedLang);
-      return savedLang;
-    }
-    
-    // Check browser language
-    const browserLang = navigator.language.split('-')[0];
-    if (translations[browserLang]) {
-      console.log('[I18N] Language set from browser:', browserLang);
-      return browserLang;
-    }
-    
-    // Default to English
-    console.log('[I18N] Defaulting to English');
-    return 'en';
-  }
-  
-  // Get translation for a key
-  t(key, params = {}) {
-    let translation = translations[this.currentLanguage]?.[key] || 
-                     translations['en']?.[key] || 
-                     key;
-    
-    // Replace parameters
-    Object.keys(params).forEach(param => {
-      translation = translation.replace(`{{${param}}}`, params[param]);
-    });
-    
-    // Debug logging
-    if (this.debugMode) {
-      this.debugLogs.push({
-        timestamp: new Date().toISOString(),
-        key,
-        language: this.currentLanguage,
-        translation,
-        params
-      });
-    }
-    
-    return translation;
-  }
-  
-  // Change language
-  setLanguage(langCode) {
-    if (translations[langCode]) {
-      this.currentLanguage = langCode;
-      localStorage.setItem('followtrain_language', langCode);
-      console.log('[I18N] Language changed to:', langCode);
-      return true;
-    }
-    console.warn('[I18N] Unsupported language:', langCode);
-    return false;
-  }
-  
-  // Get current language
-  getCurrentLanguage() {
-    return this.currentLanguage;
-  }
-  
-  // Get available languages
-  getAvailableLanguages() {
-    return Object.keys(translations).map(lang => ({
-      code: lang,
-      name: this.getLanguageName(lang)
-    }));
-  }
-  
-  // Get language display name
-  getLanguageName(langCode) {
-    const names = {
-      en: 'English',
-      zh: '中文'
-    };
-    return names[langCode] || langCode;
-  }
-  
-  // Enable debug mode
-  enableDebug() {
-    this.debugMode = true;
-    console.log('[I18N] Debug mode enabled');
-  }
-  
-  // Disable debug mode
-  disableDebug() {
-    this.debugMode = false;
-    console.log('[I18N] Debug mode disabled');
-  }
-  
-  // Get debug info
-  getDebugInfo() {
-    return {
-      currentLanguage: this.currentLanguage,
-      availableLanguages: this.getAvailableLanguages(),
-      debugMode: this.debugMode,
-      debugLogs: this.debugLogs.slice(-20) // Last 20 logs
-    };
-  }
-}
+export const LANGUAGES = [{ code: 'en', name: 'English' }, { code: 'zh', name: '中文' }];
 
-// Create singleton instance
-const i18n = new I18nManager();
+const detect = () => {
+  const candidates = [
+    new URLSearchParams(window.location.search).get('lang'),
+    localStorage.getItem('followtrain_language'),
+    navigator.language.split('-')[0],
+  ];
+  return candidates.find((code) => translations[code]) || 'en';
+};
 
-// Export for use in components
-export default i18n;
+let current = detect();
+export const getLanguage = () => current;
+export const setLanguage = (code) => {
+  current = code;
+  localStorage.setItem('followtrain_language', code);
+  document.documentElement.lang = code;
+};
+
+export const t = (key, params = {}) => Object.entries(params).reduce(
+  (text, [name, value]) => text.replace(`{{${name}}}`, () => value),
+  translations[current][key] ?? translations.en[key] ?? key,
+);
+
 export { translations };

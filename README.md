@@ -129,10 +129,12 @@ PG_BIN=/path/to/pgsql/bin sh migrations/tests/run.sh   # access checks in a thro
 ## Deployment
 
 Cloudflare Workers, static assets only (`wrangler.jsonc`), at
-https://followtrain.thebooleanjulian.dev. Workers Builds runs `npm run build` and
-deploys on every push to `main`. Until it is connected, deploy by hand:
-set `REACT_APP_SUPABASE_URL` / `REACT_APP_SUPABASE_ANON_KEY`, then
-`npx wrangler deploy` (it runs the build itself). Apply any new migration first.
+https://followtrain.thebooleanjulian.dev. Workers Builds is connected and deploys every
+push to `main`. It reads `REACT_APP_SUPABASE_URL` and `REACT_APP_SUPABASE_ANON_KEY` from
+its build variables; without them the demo works but real trains do not.
+
+To deploy by hand, set both variables in the shell and run `npx wrangler deploy` (it runs
+the build itself). Apply any new migration first.
 
 ## Status / Roadmap
 

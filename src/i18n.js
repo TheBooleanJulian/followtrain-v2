@@ -36,6 +36,9 @@ const translations = {
     moreLinks: 'Add more links (optional)',
     bio: 'Bio (optional)',
     bioHint: 'Tell us about yourself',
+    avatarPreview: 'Profile picture preview — initials show if the platform has no public one.',
+    pasteBio: 'Paste bio from clipboard',
+    openInstagram: 'Open Instagram to copy bio',
     visibleNotice: 'Anyone with the train link can see what you enter. It is deleted after 72 hours.',
 
     participant: '{{n}} participant',
@@ -151,6 +154,9 @@ const translations = {
     moreLinks: '添加更多链接（可选）',
     bio: '简介（可选）',
     bioHint: '介绍一下自己',
+    avatarPreview: '头像预览——平台没有公开头像时会显示姓名首字母。',
+    pasteBio: '从剪贴板粘贴简介',
+    openInstagram: '打开 Instagram 复制简介',
     visibleNotice: '任何拥有列车链接的人都能看到您填写的内容。72 小时后自动删除。',
 
     participant: '{{n}} 位参与者',

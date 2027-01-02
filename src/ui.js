@@ -1,7 +1,7 @@
 // Small shared pieces: footer, avatar, form fields, modal.
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PLATFORMS, platformById, readHandles, normaliseHandle, avatarUrl } from './platforms';
+import { PLATFORMS, platformById, readHandles, normaliseHandle, avatarUrl, bestAvatar, isAutoAvatar } from './platforms';
 import { t } from './i18n';
 
 export const INPUT = 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 bg-white text-gray-900 dark:bg-gray-700 dark:text-white dark:border-gray-600';
@@ -52,10 +52,11 @@ const hue = (name) => [...name].reduce((sum, char) => (sum * 31 + char.codePoint
 // Initials are drawn locally; the platform picture replaces them once it loads.
 export const Avatar = ({ name, src }) => {
   const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
   return (
     <span className="relative w-12 h-12 mr-3 shrink-0 rounded-full overflow-hidden flex items-center justify-center font-semibold text-white" style={{ backgroundColor: `hsl(${hue(name)} 55% 38%)` }} aria-hidden="true">
       {initials(name)}
-      {src && <img src={src} alt="" referrerPolicy="no-referrer" onLoad={() => setLoaded(true)} className={`absolute inset-0 w-full h-full object-cover ${loaded ? '' : 'opacity-0'}`} />}
+      {src && !failed && <img src={src} alt="" referrerPolicy="no-referrer" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} className={`absolute inset-0 w-full h-full object-cover ${loaded ? '' : 'opacity-0'}`} />}
     </span>
   );
 };
@@ -85,6 +86,26 @@ export const ProfileForm = ({ initial, withTrainName, submitLabel, onSubmit, onC
   const [busy, setBusy] = useState(false);
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
 
+  // Debounced avatar preview: resolves from the main handle (join) or the
+  // first avatar-capable handle (edit), so people see the picture — or the
+  // initials fallback — before saving.
+  const previewHandles = editing ? readHandles(form).handles : (main ? { [main]: normaliseHandle(main, mainHandle) } : {});
+  const previewSrc = bestAvatar(previewHandles);
+  const [debouncedSrc, setDebouncedSrc] = useState('');
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedSrc(previewSrc), 600);
+    return () => clearTimeout(timer);
+  }, [previewSrc]);
+
+  // Instagram has no public unauthenticated bio API, so instead of scraping:
+  // one tap opens the profile to copy from, one tap pastes it in.
+  const pasteBio = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (text) setForm((f) => ({ ...f, bio: text.trim().slice(0, 100) }));
+    } catch { /* clipboard denied: the textarea still accepts a manual paste */ }
+  };
+
   const submit = async (e) => {
     e.preventDefault();
     setError('');
@@ -98,7 +119,10 @@ export const ProfileForm = ({ initial, withTrainName, submitLabel, onSubmit, onC
       const { handles, invalid } = readHandles(editing ? form : { ...form, [main]: mainHandle });
       if (invalid) throw fail('INVALID_HANDLE', invalid);
       const profile = { ...handles, name, bio: (form.bio || '').trim() };
-      if (!editing) profile.avatar = avatarUrl(main, handles[main]);
+      if (!editing) profile.avatar = avatarUrl(main, handles[main]) || bestAvatar(handles);
+      // On edit, refresh an auto-pulled (or missing) avatar from current
+      // handles; never overwrite a user-set picture.
+      else if (!initial.avatar || isAutoAvatar(initial.avatar)) profile.avatar = bestAvatar(handles);
       await onSubmit(profile, trainName);
     } catch (err) {
       setError(describeError(err));
@@ -129,9 +153,22 @@ export const ProfileForm = ({ initial, withTrainName, submitLabel, onSubmit, onC
           </details>
         </>
       )}
+      {debouncedSrc && (
+        <div className="flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400">
+          <Avatar key={debouncedSrc} name={form.name || '?'} src={debouncedSrc} />
+          <span>{t('avatarPreview')}</span>
+        </div>
+      )}
       <Field id="f-bio" label={t('bio')} hint={`${(form.bio || '').length}/100`}>
         <textarea id="f-bio" className={INPUT} rows="2" maxLength="100" value={form.bio || ''} onChange={set('bio')} placeholder={t('bioHint')} />
       </Field>
+      <div className="flex gap-2">
+        <button type="button" onClick={pasteBio} className={`flex-1 py-2 text-sm ${QUIET}`}>{t('pasteBio')}</button>
+        {(form.instagram || (!editing && main === 'instagram' && mainHandle)) && (
+          <a className={`flex-1 py-2 text-sm text-center ${QUIET}`} target="_blank" rel="noopener noreferrer"
+            href={`https://instagram.com/${normaliseHandle('instagram', form.instagram || mainHandle)}`}>{t('openInstagram')}</a>
+        )}
+      </div>
       <p className="text-xs text-gray-600 dark:text-gray-400">{t('visibleNotice')}</p>
       <ErrorBox>{error}</ErrorBox>
       <div className="flex gap-3">

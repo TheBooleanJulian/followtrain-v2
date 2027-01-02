@@ -99,8 +99,10 @@ const App = () => {
         <Route path="/privacy" element={<LegalPage type="privacy" />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      <button type="button" onClick={switchLanguage} className={`fixed top-3 left-3 z-30 ${FLOATING}`} title={t('language')} lang={other.code}>{other.code === 'zh' ? '中文' : 'EN'}</button>
-      <button type="button" onClick={toggleDark} className={`fixed top-3 right-3 z-30 ${FLOATING}`} aria-label={t(dark ? 'lightMode' : 'darkMode')} title={t(dark ? 'lightMode' : 'darkMode')}>{dark ? <Sun size={18} /> : <Moon size={18} />}</button>
+      <div className="fixed top-3 right-3 z-30 flex gap-2">
+        <button type="button" onClick={switchLanguage} className={FLOATING} title={t('language')} lang={other.code}>{other.code === 'zh' ? '中文' : 'EN'}</button>
+        <button type="button" onClick={toggleDark} className={FLOATING} aria-label={t(dark ? 'lightMode' : 'darkMode')} title={t(dark ? 'lightMode' : 'darkMode')}>{dark ? <Sun size={18} /> : <Moon size={18} />}</button>
+      </div>
       {installPrompt && <button type="button" onClick={() => installPrompt.prompt()} className={`fixed bottom-3 left-3 z-30 ${FLOATING}`}>{t('installApp')}</button>}
     </div>
   );

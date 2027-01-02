@@ -7,7 +7,7 @@
   "account_id": "c580c4403524273d1bece674117472dd",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
-  "build": { "command": "npm run build" },
+  "build": { "command": "REACT_APP_BUILD_HASH=$WORKERS_CI_COMMIT_SHA npm run build" },
   "assets": {
     "directory": "./build",
     // Client-side routes (/?train=...) all serve index.html, as vercel.json's catch-all did.

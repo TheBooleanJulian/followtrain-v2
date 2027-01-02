@@ -3,6 +3,11 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PLATFORMS, platformById, readHandles, normaliseHandle, avatarUrl, bestAvatar, isAutoAvatar } from './platforms';
 import { t } from './i18n';
+import { version } from '../package.json';
+
+// Workers Builds passes the commit SHA via wrangler build.command; absent locally.
+const BUILD_HASH = (process.env.REACT_APP_BUILD_HASH || '').slice(0, 7);
+export const VERSION_LABEL = `v${version}${BUILD_HASH ? ` (${BUILD_HASH})` : ''}`;
 
 export const INPUT = 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 bg-white text-gray-900 dark:bg-gray-700 dark:text-white dark:border-gray-600';
 export const PRIMARY = 'bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg font-medium hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed';
@@ -20,6 +25,7 @@ export const Footer = ({ light }) => {
       </p>
       <p className="mt-2">
         <a href="https://github.com/TheBooleanJulian/followtrain-v2" target="_blank" rel="noopener noreferrer" className={link}>{t('builtBy')}</a>
+        {' · '}<span>{VERSION_LABEL}</span>
       </p>
     </footer>
   );

@@ -46,7 +46,21 @@ export const readHandles = (form) => {
   return { handles, invalid: null };
 };
 
-export const avatarUrl = (id, handle) => (platformById[id]?.avatar ? `https://unavatar.io/${id === 'twitter' ? 'x' : id}/${handle}` : '');
+// unavatar resolves public profile pictures without any login or API key.
+// fallback=false makes it 404 instead of returning a generic placeholder when
+// it cannot resolve one (e.g. Instagram, whose provider is now PRO-only), so
+// the UI can fall back to locally drawn initials rather than a wrong image.
+export const avatarUrl = (id, handle) => (platformById[id]?.avatar && handle ? `https://unavatar.io/${id === 'twitter' ? 'x' : id}/${encodeURIComponent(handle)}?fallback=false` : '');
+
+// True when an avatar was auto-pulled by us (safe to refresh on edit);
+// anything else is treated as user-set and never overwritten.
+export const isAutoAvatar = (src) => Boolean(src) && src.startsWith('https://unavatar.io/');
+
+// First avatar-capable handle, in PLATFORMS order (Instagram first).
+export const bestAvatar = (handles) => {
+  for (const { id, avatar } of PLATFORMS) if (avatar && handles[id]) return avatarUrl(id, handles[id]);
+  return '';
+};
 
 export const formatHandle = (id, handle) => `${platformById[id].prefix ?? '@'}${handle}`;
 

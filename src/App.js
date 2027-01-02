@@ -64,7 +64,7 @@ const Main = ({ dark }) => {
   return <Home onCreate={() => setCreating(true)} onOpen={open} />;
 };
 
-const FLOATING = 'h-10 min-w-[2.5rem] px-2 bg-white text-gray-800 text-sm font-medium rounded-full shadow-lg flex items-center justify-center border border-gray-300 dark:bg-gray-700 dark:text-white dark:border-gray-500';
+const HEADER_BTN = 'h-9 min-w-[2.25rem] px-2 bg-white/15 text-white text-sm font-medium rounded-full flex items-center justify-center border border-white/30 hover:bg-white/25';
 
 const App = () => {
   const [dark, setDark] = useState(() => {
@@ -72,20 +72,9 @@ const App = () => {
     return saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
   });
   const [language, setLanguageState] = useState(getLanguage);
-  const [installPrompt, setInstallPrompt] = useState(null);
 
   useEffect(() => { document.documentElement.classList.toggle('dark', dark); }, [dark]);
-  useEffect(() => {
-    document.documentElement.lang = getLanguage();
-    const onPrompt = (e) => { e.preventDefault(); setInstallPrompt(e); };
-    const onInstalled = () => setInstallPrompt(null);
-    window.addEventListener('beforeinstallprompt', onPrompt);
-    window.addEventListener('appinstalled', onInstalled);
-    return () => {
-      window.removeEventListener('beforeinstallprompt', onPrompt);
-      window.removeEventListener('appinstalled', onInstalled);
-    };
-  }, []);
+  useEffect(() => { document.documentElement.lang = getLanguage(); }, []);
 
   const toggleDark = () => { localStorage.setItem('theme', dark ? 'light' : 'dark'); setDark(!dark); };
   const other = LANGUAGES.find((l) => l.code !== language);
@@ -93,17 +82,27 @@ const App = () => {
 
   return (
     <div className="font-sans">
-      <Routes>
-        <Route path="/" element={<Main dark={dark} />} />
-        <Route path="/terms" element={<LegalPage type="terms" />} />
-        <Route path="/privacy" element={<LegalPage type="privacy" />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-      <div className="fixed top-3 right-3 z-30 flex gap-2">
-        <button type="button" onClick={switchLanguage} className={FLOATING} title={t('language')} lang={other.code}>{other.code === 'zh' ? '中文' : 'EN'}</button>
-        <button type="button" onClick={toggleDark} className={FLOATING} aria-label={t(dark ? 'lightMode' : 'darkMode')} title={t(dark ? 'lightMode' : 'darkMode')}>{dark ? <Sun size={18} /> : <Moon size={18} />}</button>
+      <header className="fixed inset-x-0 top-0 z-40 bg-gradient-to-r from-purple-700 via-pink-600 to-red-500 text-white shadow-md dark:from-gray-900 dark:via-gray-900 dark:to-gray-800"
+        style={{ paddingTop: 'env(safe-area-inset-top)' }}>
+        <div className="h-14 max-w-4xl mx-auto px-4 flex items-center justify-between gap-2">
+          <a href="/" className="flex items-center gap-2 font-bold text-lg leading-none">
+            <img src="/followtrain-icon.png" alt="" className="h-8 w-8 object-contain" />
+            FollowTrain
+          </a>
+          <div className="flex gap-2">
+            <button type="button" onClick={switchLanguage} className={HEADER_BTN} title={t('language')} lang={other.code}>{other.code === 'zh' ? '中文' : 'EN'}</button>
+            <button type="button" onClick={toggleDark} className={HEADER_BTN} aria-label={t(dark ? 'lightMode' : 'darkMode')} title={t(dark ? 'lightMode' : 'darkMode')}>{dark ? <Sun size={18} /> : <Moon size={18} />}</button>
+          </div>
+        </div>
+      </header>
+      <div style={{ paddingTop: 'calc(3.5rem + env(safe-area-inset-top))' }}>
+        <Routes>
+          <Route path="/" element={<Main dark={dark} />} />
+          <Route path="/terms" element={<LegalPage type="terms" />} />
+          <Route path="/privacy" element={<LegalPage type="privacy" />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </div>
-      {installPrompt && <button type="button" onClick={() => installPrompt.prompt()} className={`fixed bottom-3 left-3 z-30 ${FLOATING}`}>{t('installApp')}</button>}
     </div>
   );
 };

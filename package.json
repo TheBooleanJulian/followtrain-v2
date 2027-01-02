@@ -1,6 +1,6 @@
 {
   "name": "followtrain",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "A lightweight app that lets groups of people share and follow each other on Instagram via a shared link. No login required.",
   "main": "index.js",
   "scripts": {

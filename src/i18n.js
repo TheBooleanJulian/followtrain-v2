@@ -22,7 +22,6 @@ const translations = {
     lightMode: 'Light',
     darkMode: 'Dark',
     language: 'Language',
-    installApp: 'Install App',
     offline: 'Offline: showing the last update',
 
     trainName: 'Train name',
@@ -145,7 +144,6 @@ const translations = {
     lightMode: '浅色',
     darkMode: '深色',
     language: '语言',
-    installApp: '安装应用',
     offline: '离线：显示上次更新的内容',
 
     trainName: '列车名称',

@@ -297,7 +297,7 @@ const TrainPage = ({ id, dark, onHome }) => {
   return (
     <div className="min-h-screen" style={{ background: `linear-gradient(180deg, ${colors.primary}, ${colors.secondary})` }}>
       {isDemo && <p className="bg-blue-50 text-blue-900 text-center text-sm font-medium py-3 px-16 dark:bg-blue-950 dark:text-blue-100">{t('demoNotice')}</p>}
-      <header className="shadow-md p-4 pl-16 pr-16 xl:px-4" style={{ backgroundColor: colors.card, color: colors.text }}>
+      <header className="shadow-md p-4" style={{ backgroundColor: colors.card, color: colors.text }}>
         <div className="max-w-4xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="min-w-0">
             <h1 className="text-xl font-bold break-words">

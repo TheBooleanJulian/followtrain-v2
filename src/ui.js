@@ -61,6 +61,32 @@ export const Avatar = ({ name, src }) => {
   );
 };
 
+
+// Quick selfie: capture/pick a photo, centre-crop square, downscale to
+// 256x256 and JPEG-compress to a small data URL stored in avatar_url.
+// 256px at quality 0.72 is typically 10-20KB (~13-27k base64 chars),
+// inside the 40k-char cap the DB validator allows for data URLs.
+const SELFIE_SIZE = 256;
+const fileToSelfie = (file) => new Promise((resolve, reject) => {
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    URL.revokeObjectURL(url);
+    const side = Math.min(img.naturalWidth, img.naturalHeight);
+    const canvas = document.createElement('canvas');
+    canvas.width = SELFIE_SIZE;
+    canvas.height = SELFIE_SIZE;
+    canvas.getContext('2d').drawImage(
+      img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side,
+      0, 0, SELFIE_SIZE, SELFIE_SIZE,
+    );
+    resolve(canvas.toDataURL('image/jpeg', 0.72));
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('INVALID_IMAGE')); };
+  img.src = url;
+});
+const isSelfie = (src) => Boolean(src) && src.startsWith('data:image/');
+
 const Field = ({ id, label, hint, children, ...props }) => (
   <div>
     <label className={LABEL} htmlFor={id}>{label}</label>
@@ -84,6 +110,16 @@ export const ProfileForm = ({ initial, withTrainName, submitLabel, onSubmit, onC
   const [mainHandle, setMainHandle] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  // A selfie is a user-set picture: auto-pull never overwrites it.
+  const [selfie, setSelfie] = useState(isSelfie(initial?.avatar) ? initial.avatar : '');
+  const [selfieRemoved, setSelfieRemoved] = useState(false);
+  const onSelfie = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try { setSelfie(await fileToSelfie(file)); setSelfieRemoved(false); setError(''); }
+    catch { setError(t('err_INVALID_IMAGE')); }
+  };
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
 
   // Debounced avatar preview: resolves from the main handle (join) or the
@@ -119,10 +155,13 @@ export const ProfileForm = ({ initial, withTrainName, submitLabel, onSubmit, onC
       const { handles, invalid } = readHandles(editing ? form : { ...form, [main]: mainHandle });
       if (invalid) throw fail('INVALID_HANDLE', invalid);
       const profile = { ...handles, name, bio: (form.bio || '').trim() };
-      if (!editing) profile.avatar = avatarUrl(main, handles[main]) || bestAvatar(handles);
-      // On edit, refresh an auto-pulled (or missing) avatar from current
-      // handles; never overwrite a user-set picture.
-      else if (!initial.avatar || isAutoAvatar(initial.avatar)) profile.avatar = bestAvatar(handles);
+      if (selfie) profile.avatar = selfie;
+      else if (!editing) profile.avatar = avatarUrl(main, handles[main]) || bestAvatar(handles);
+      // On edit, refresh an auto-pulled (or missing/removed) avatar from
+      // current handles; never overwrite a user-set picture. Always send
+      // avatar explicitly: the RPC nulls avatar_url when the key is absent.
+      else if (selfieRemoved || !initial.avatar || isAutoAvatar(initial.avatar)) profile.avatar = bestAvatar(handles);
+      else profile.avatar = initial.avatar;
       await onSubmit(profile, trainName);
     } catch (err) {
       setError(describeError(err));
@@ -153,12 +192,22 @@ export const ProfileForm = ({ initial, withTrainName, submitLabel, onSubmit, onC
           </details>
         </>
       )}
-      {debouncedSrc && (
-        <div className="flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400">
-          <Avatar key={debouncedSrc} name={form.name || '?'} src={debouncedSrc} />
-          <span>{t('avatarPreview')}</span>
+      <div className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-400">
+        <Avatar key={selfie || debouncedSrc} name={form.name || '?'} src={selfie || debouncedSrc} />
+        <div className="space-y-1">
+          <p>{selfie ? t('selfieSet') : t('avatarPreview')}</p>
+          <div className="flex gap-2">
+            <label className={`px-3 py-1.5 text-sm cursor-pointer ${QUIET}`}>
+              {selfie ? t('retakeSelfie') : t('takeSelfie')}
+              <input type="file" accept="image/*" capture="user" className="hidden" onChange={onSelfie} />
+            </label>
+            {selfie && (
+              <button type="button" className={`px-3 py-1.5 text-sm ${QUIET}`}
+                onClick={() => { setSelfie(''); setSelfieRemoved(true); }}>{t('removeSelfie')}</button>
+            )}
+          </div>
         </div>
-      )}
+      </div>
       <Field id="f-bio" label={t('bio')} hint={`${(form.bio || '').length}/100`}>
         <textarea id="f-bio" className={INPUT} rows="2" maxLength="100" value={form.bio || ''} onChange={set('bio')} placeholder={t('bioHint')} />
       </Field>
